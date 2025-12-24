@@ -1,0 +1,23 @@
+kubectl apply -f nomedoarquivo.yaml
+
+kubectl describe pod nomepod
+
+kubectl explain pod
+
+
+kubectl run nginx --image nginx --env teste=true --port 80 --dry-run=client -o yaml
+
+
+kubectl edit pod meu-pod
+
+kubectl describe po meu-pod | grep Image
+
+Não sei onde colocar variáveis de ambiente no meu pod, oque posso fazer?
+R.: Utilizar comando "explain pod.spec --recursive" 
+
+
+Para alterar um pod é necessário utilizar um "replace --force"
+# kubectl replace -f meu-pod.yaml  --force
+
+Na prova para economizar tempo fazer um delete de pod com --force --grace-period 0
+kubectl delete po sleep --force --grace-period 0
